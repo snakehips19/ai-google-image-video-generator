@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veo 3 & Image Generator</title>
+</head>
+<body>
+    <h1>AI Image & Video Generator</h1>
+    <form id="generatorForm" enctype="multipart/form-data">
+        <label>Google API Key:</label><br>
+        <input type="text" name="apiKey" required><br><br>
+
+        <label>Prompt (Text or JSON):</label><br>
+        <textarea name="prompt" rows="5" cols="50" required></textarea><br><br>
+
+        <label>Reference Image(s):</label><br>
+        <input type="file" name="images" accept="image/*" multiple><br><br>
+
+        <label>Aspect Ratio:</label>
+        <select name="aspectRatio">
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+            <option value="1:1">1:1</option>
+        </select><br><br>
+
+        <label>Output Count:</label>
+        <input type="number" name="outputCount" value="1" min="1" max="10"><br><br>
+
+        <label>Generation Type:</label>
+        <select name="genType">
+            <option value="image">Image</option>
+            <option value="video">Veo 3 Video</option>
+        </select><br><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    <div id="output"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
